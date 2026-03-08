@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>المكعب السحري - تصميم أنيق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', system-ui, sans-serif;
+            background: linear-gradient(145deg, #0b1a2e, #1b3b4f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: #fff;
+        }
+
+        .game-container {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 5px 8px;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.5);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,215,0,0.1);
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .logo-icon {
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 5px gold);
+        }
+
+        .logo-text {
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 0.9rem;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+            border-color: #ffd700;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .eye-btn {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 12px rgba(255,215,0,0.3);
+        }
+
+        .eye-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px gold;
+        }
+
+        .capture-btn {
+            background: rgba(100, 200, 255, 0.2);
+            border: 1px solid #00aaff;
+            color: #aaddff;
+            width: auto;
+            padding: 0 12px;
+            height: 36px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* أزرار التدوير - تصميم عصري ومصغر */
+        .rotation-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 25px;
+            max-width: 480px;
+            width: 100%;
+            margin: 5px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            padding: 3px;
+            min-width: 50px;
+        }
+
+        .btn-group .face-label {
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-pair {
+            display: flex;
+            gap: 2px;
+        }
+
+        .rotate-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+            color: white;
+            font-weight: bold;
+        }
+
+        .rotate-btn.cw { background: linear-gradient(145deg, #2ecc71, #27ae60); }
+        .rotate-btn.ccw { background: linear-gradient(145deg, #e67e22, #d35400); }
+        .rotate-btn.middle { background: linear-gradient(145deg, #9b59b6, #8e44ad); }
+        .rotate-btn:disabled {
+            opacity: 0.3;
+            filter: grayscale(80%);
+            pointer-events: none;
+        }
+        .rotate-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .rotate-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #2c3e50; }
+
+        .magic-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0 5px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .magic-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+            text-shadow: 0 2px 3px black;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent);
+            border-radius: 50%;
+        }
+
+        .magic-btn.U { background: #ffffff; color: #333; border: 2px solid #aaa; }
+        .magic-btn.D { background: #ffff00; color: #333; border: 2px solid #aaa; }
+        .magic-btn.F { background: #ff8c00; color: #333; border: 2px solid #aaa; }
+        .magic-btn.B { background: #ff4444; border: 2px solid #aaa; }
+        .magic-btn.R { background: #44ff44; color: #333; border: 2px solid #aaa; }
+        .magic-btn.L { background: #4444ff; border: 2px solid #aaa; }
+        .magic-btn:disabled {
+            opacity: 0.4;
+            filter: grayscale(80%);
+            pointer-events: none;
+        }
+        .magic-btn:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+        }
+
+        .cube-3d-wrapper {
+            width: 340px;
+            height: 340px;
+            margin: 5px auto;
+            perspective: 1000px;
+            cursor: grab;
+            touch-action: none;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.7));
+        }
+
+        .cube-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(-30deg);
+            transition: transform 0.03s;
+        }
+
+        .face {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 4px;
+            padding: 4px;
+            border-radius: 24px;
+            backface-visibility: visible;
+            background: rgba(0,0,0,0.15);
+            transform: translateZ(0);
+            /* حواف رفيعة للمكعب */
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .face[data-face="F"] { transform: translateZ(170px); }
+        .face[data-face="B"] { transform: rotateY(180deg) translateZ(170px); }
+        .face[data-face="R"] { transform: rotateY(90deg) translateZ(170px); }
+        .face[data-face="L"] { transform: rotateY(-90deg) translateZ(170px); }
+        .face[data-face="U"] { transform: rotateX(90deg) translateZ(170px); }
+        .face[data-face="D"] { transform: rotateX(-90deg) translateZ(170px); }
+
+        .cell {
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #111;
+            text-shadow: 0 1px 2px white;
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
+            transition: all 0.1s ease;
+            position: relative;
+            /* حواف رفيعة للخلايا */
+            border: 1px solid rgba(0, 0, 0, 0.5);
+        }
+
+        .cell[data-color="U"] { background: #ffffff; }
+        .cell[data-color="D"] { background: #ffff00; }
+        .cell[data-color="F"] { background: #ff8c00; }
+        .cell[data-color="B"] { background: #ff4444; color: white; text-shadow: 0 1px 2px black; }
+        .cell[data-color="R"] { background: #44ff44; }
+        .cell[data-color="L"] { background: #4444ff; color: white; text-shadow: 0 1px 2px black; }
+
+        /* حالة الشفافية - حواف رفيعة جداً ملونة */
+        .cell.transparent {
+            background: rgba(128, 128, 128, 0.05) !important;
+            color: transparent !important;
+            border: 1px solid #ffd700 !important;
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* نص Kamal في منتصف كل وجه عند الشفافية */
+        .face .kamal-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffd700;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px gold;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .face.transparent .kamal-text {
+            opacity: 1;
+        }
+
+        .info-panel {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            color: #ddd;
+            margin-top: 5px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .phase-indicator {
+            background: rgba(255,215,0,0.15);
+            padding: 4px 12px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            text-align: center;
+            border: 1px solid gold;
+            margin-bottom: 6px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+        }
+
+        .color-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .diagnostic-panel {
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 6px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            max-height: 80px;
+            overflow-y: auto;
+            margin-top: 6px;
+            direction: ltr;
+            text-align: left;
+            border: 1px solid #ffd700;
+            color: #0f0;
+        }
+
+        @media (max-width: 500px) {
+            .cube-3d-wrapper { width: 280px; height: 280px; }
+            .face { width: 280px; height: 280px; }
+            .face[data-face="F"] { transform: translateZ(140px); }
+            .face[data-face="B"] { transform: rotateY(180deg) translateZ(140px); }
+            .face[data-face="R"] { transform: rotateY(90deg) translateZ(140px); }
+            .face[data-face="L"] { transform: rotateY(-90deg) translateZ(140px); }
+            .face[data-face="U"] { transform: rotateX(90deg) translateZ(140px); }
+            .face[data-face="D"] { transform: rotateX(-90deg) translateZ(140px); }
+            .rotate-btn { width: 24px; height: 24px; font-size: 0.7rem; }
+            .icon-btn { width: 32px; height: 32px; font-size: 1rem; }
+            .eye-btn { width: 36px; height: 36px; font-size: 1.2rem; }
+            .magic-btn { width: 42px; height: 42px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container" id="gameContainer">
+        <!-- الشريط العلوي -->
+        <div class="top-bar">
+            <div class="logo-area">
+                <span class="logo-icon">🧩</span>
+                <span class="logo-text">Magic Cube</span>
+            </div>
+            <div class="control-buttons">
+                <button class="icon-btn" id="resetBtn" title="إعادة تعيين">⟲</button>
+                <button class="icon-btn" id="printStateBtn" title="طباعة الحالة">🖨️</button>
+                <button class="icon-btn capture-btn" id="captureBtn" title="تثبيت الأنماط">📸</button>
+            </div>
+            <button class="eye-btn" id="toggleColorsBtn" title="إخفاء/إظهار الألوان">👁️</button>
+        </div>
+
+        <!-- أزرار التدوير مصغرة وعصرية -->
+        <div class="rotation-buttons">
+            <div class="btn-group"><span class="face-label">U</span><div class="btn-pair"><button class="rotate-btn cw" id="Ucw" disabled>↻</button><button class="rotate-btn ccw" id="Uccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">M</span><div class="btn-pair"><button class="rotate-btn middle" id="Mcw" disabled>↻</button><button class="rotate-btn middle" id="Mccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">D</span><div class="btn-pair"><button class="rotate-btn cw" id="Dcw" disabled>↻</button><button class="rotate-btn ccw" id="Dccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">L</span><div class="btn-pair"><button class="rotate-btn cw" id="Lcw" disabled>↻</button><button class="rotate-btn ccw" id="Lccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">F</span><div class="btn-pair"><button class="rotate-btn cw" id="Fcw" disabled>↻</button><button class="rotate-btn ccw" id="Fccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">R</span><div class="btn-pair"><button class="rotate-btn cw" id="Rcw" disabled>↻</button><button class="rotate-btn ccw" id="Rccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">B</span><div class="btn-pair"><button class="rotate-btn cw" id="Bcw" disabled>↻</button><button class="rotate-btn ccw" id="Bccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">E</span><div class="btn-pair"><button class="rotate-btn middle" id="Ecw" disabled>↻</button><button class="rotate-btn middle" id="Eccw" disabled>↺</button></div></div>
+            <div class="btn-group"><span class="face-label">S</span><div class="btn-pair"><button class="rotate-btn middle" id="Scw" disabled>↻</button><button class="rotate-btn middle" id="Sccw" disabled>↺</button></div></div>
+        </div>
+
+        <!-- المكعب -->
+        <div class="cube-3d-wrapper" id="cubeWrapper">
+            <div class="cube-3d" id="cube3D"></div>
+        </div>
+
+        <!-- أزرار الأنماط في الأسفل -->
+        <div class="magic-buttons" id="patternButtons">
+            <button class="magic-btn U" id="patternU" title="تغيير نمط الوجه العلوي">U</button>
+            <button class="magic-btn D" id="patternD" title="تغيير نمط الوجه السفلي">D</button>
+            <button class="magic-btn F" id="patternF" title="تغيير نمط الوجه الأمامي">F</button>
+            <button class="magic-btn B" id="patternB" title="تغيير نمط الوجه الخلفي">B</button>
+            <button class="magic-btn R" id="patternR" title="تغيير نمط الوجه الأيمن">R</button>
+            <button class="magic-btn L" id="patternL" title="تغيير نمط الوجه الأيسر">L</button>
+        </div>
+
+        <!-- لوحة المعلومات -->
+        <div class="info-panel">
+            <div class="phase-indicator" id="phaseIndicator">مرحلة الإعداد - اختر الأنماط</div>
+            <div class="legend">
+                <div class="legend-item"><div class="color-box" style="background:#fff;"></div> U</div>
+                <div class="legend-item"><div class="color-box" style="background:#ff0;"></div> D</div>
+                <div class="legend-item"><div class="color-box" style="background:#ff8c00;"></div> F</div>
+                <div class="legend-item"><div class="color-box" style="background:#f44;"></div> B</div>
+                <div class="legend-item"><div class="color-box" style="background:#4f4;"></div> R</div>
+                <div class="legend-item"><div class="color-box" style="background:#44f;"></div> L</div>
+            </div>
+            <div class="diagnostic-panel" id="diagnosticOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // الأنماط السحرية (8 أنماط)
+        // ============================================
+        const MAGIC_PATTERNS = [
+            { id: 0, matrix: [[2,7,6], [9,5,1], [4,3,8]] },
+            { id: 1, matrix: [[4,9,2], [3,5,7], [8,1,6]] },
+            { id: 2, matrix: [[8,3,4], [1,5,9], [6,7,2]] },
+            { id: 3, matrix: [[6,1,8], [7,5,3], [2,9,4]] },
+            { id: 4, matrix: [[6,7,2], [1,5,9], [8,3,4]] },
+            { id: 5, matrix: [[4,3,8], [9,5,1], [2,7,6]] },
+            { id: 6, matrix: [[2,9,4], [7,5,3], [6,1,8]] },
+            { id: 7, matrix: [[8,1,6], [3,5,7], [4,9,2]] }
+        ];
+
+        const GamePhase = { SETUP: 'setup', PLAYING: 'playing' };
+        let currentPhase = GamePhase.SETUP;
+        let colorsVisible = true;
+
+        let selectedPatterns = { U:0, D:0, F:0, B:0, R:0, L:0 };
+        let numbers = { U:[], D:[], F:[], B:[], R:[], L:[] };
+        let colors = {
+            U: [ ['U','U','U'], ['U','U','U'], ['U','U','U'] ],
+            D: [ ['D','D','D'], ['D','D','D'], ['D','D','D'] ],
+            F: [ ['F','F','F'], ['F','F','F'], ['F','F','F'] ],
+            B: [ ['B','B','B'], ['B','B','B'], ['B','B','B'] ],
+            R: [ ['R','R','R'], ['R','R','R'], ['R','R','R'] ],
+            L: [ ['L','L','L'], ['L','L','L'], ['L','L','L'] ]
+        };
+
+        function updateNumbersFromPatterns() {
+            ['U','D','F','B','R','L'].forEach(face => {
+                numbers[face] = MAGIC_PATTERNS[selectedPatterns[face]].matrix.map(row => [...row]);
+            });
+        }
+        updateNumbersFromPatterns();
+
+        const diagOutput = document.getElementById('diagnosticOutput');
+        const phaseIndicator = document.getElementById('phaseIndicator');
+
+        function log(msg) {
+            diagOutput.innerHTML += msg + '<br>';
+            diagOutput.scrollTop = diagOutput.scrollHeight;
+        }
+        function clearLog() { diagOutput.innerHTML = ''; }
+        function updatePhaseIndicator() {
+            phaseIndicator.textContent = currentPhase === GamePhase.SETUP ? 'مرحلة الإعداد - اختر الأنماط' : 'مرحلة اللعب - قم بترتيب المكعب';
+        }
+
+        // دوال مساعدة
+        function getRow(data, face, r) { return data[face][r].slice(); }
+        function setRow(data, face, r, newRow) { data[face][r] = newRow.slice(); }
+        function getCol(data, face, c) { return [data[face][0][c], data[face][1][c], data[face][2][c]]; }
+        function setCol(data, face, c, newCol) { for(let i=0;i<3;i++) data[face][i][c] = newCol[i]; }
+
+        function rotateMatrixCW(m) { return [ [m[2][0], m[1][0], m[0][0]], [m[2][1], m[1][1], m[0][1]], [m[2][2], m[1][2], m[0][2]] ]; }
+        function rotateMatrixCCW(m) { return [ [m[0][2], m[1][2], m[2][2]], [m[0][1], m[1][1], m[2][1]], [m[0][0], m[1][0], m[2][0]] ]; }
+
+        // ========== حركات التدوير ==========
+        function rotateU(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.U = d==='cw'?rotateMatrixCW(numbers.U):rotateMatrixCCW(numbers.U);
+            colors.U = d==='cw'?rotateMatrixCW(colors.U):rotateMatrixCCW(colors.U);
+            let f0=getRow(numbers,'F',0), r0=getRow(numbers,'R',0), b0=getRow(numbers,'B',0), l0=getRow(numbers,'L',0);
+            let f0c=getRow(colors,'F',0), r0c=getRow(colors,'R',0), b0c=getRow(colors,'B',0), l0c=getRow(colors,'L',0);
+            if(d==='cw') {
+                setRow(numbers,'F',0,r0); setRow(numbers,'R',0,b0); setRow(numbers,'B',0,l0); setRow(numbers,'L',0,f0);
+                setRow(colors,'F',0,r0c); setRow(colors,'R',0,b0c); setRow(colors,'B',0,l0c); setRow(colors,'L',0,f0c);
+                log('U ↻');
+            } else {
+                setRow(numbers,'F',0,l0); setRow(numbers,'L',0,b0); setRow(numbers,'B',0,r0); setRow(numbers,'R',0,f0);
+                setRow(colors,'F',0,l0c); setRow(colors,'L',0,b0c); setRow(colors,'B',0,r0c); setRow(colors,'R',0,f0c);
+                log('U ↺');
+            }
+            renderCube();
+        }
+
+        function rotateD(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.D = d==='cw'?rotateMatrixCW(numbers.D):rotateMatrixCCW(numbers.D);
+            colors.D = d==='cw'?rotateMatrixCW(colors.D):rotateMatrixCCW(colors.D);
+            let f2=getRow(numbers,'F',2), r2=getRow(numbers,'R',2), b2=getRow(numbers,'B',2), l2=getRow(numbers,'L',2);
+            let f2c=getRow(colors,'F',2), r2c=getRow(colors,'R',2), b2c=getRow(colors,'B',2), l2c=getRow(colors,'L',2);
+            if(d==='cw') {
+                setRow(numbers,'F',2,l2); setRow(numbers,'L',2,b2); setRow(numbers,'B',2,r2); setRow(numbers,'R',2,f2);
+                setRow(colors,'F',2,l2c); setRow(colors,'L',2,b2c); setRow(colors,'B',2,r2c); setRow(colors,'R',2,f2c);
+                log('D ↻');
+            } else {
+                setRow(numbers,'F',2,r2); setRow(numbers,'R',2,b2); setRow(numbers,'B',2,l2); setRow(numbers,'L',2,f2);
+                setRow(colors,'F',2,r2c); setRow(colors,'R',2,b2c); setRow(colors,'B',2,l2c); setRow(colors,'L',2,f2c);
+                log('D ↺');
+            }
+            renderCube();
+        }
+
+        function rotateF(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.F = d==='cw'?rotateMatrixCW(numbers.F):rotateMatrixCCW(numbers.F);
+            colors.F = d==='cw'?rotateMatrixCW(colors.F):rotateMatrixCCW(colors.F);
+            let u2=getRow(numbers,'U',2), r0=getCol(numbers,'R',0), d0=getRow(numbers,'D',0), l2=getCol(numbers,'L',2);
+            let u2c=getRow(colors,'U',2), r0c=getCol(colors,'R',0), d0c=getRow(colors,'D',0), l2c=getCol(colors,'L',2);
+            if(d==='cw') {
+                setRow(numbers,'U',2, [l2[2],l2[1],l2[0]]);
+                setCol(numbers,'L',2, [d0[2],d0[1],d0[0]]);
+                setRow(numbers,'D',0, [r0[2],r0[1],r0[0]]);
+                setCol(numbers,'R',0, [u2[2],u2[1],u2[0]]);
+                setRow(colors,'U',2, [l2c[2],l2c[1],l2c[0]]);
+                setCol(colors,'L',2, [d0c[2],d0c[1],d0c[0]]);
+                setRow(colors,'D',0, [r0c[2],r0c[1],r0c[0]]);
+                setCol(colors,'R',0, [u2c[2],u2c[1],u2c[0]]);
+                log('F ↻');
+            } else {
+                setRow(numbers,'U',2, [r0[2],r0[1],r0[0]]);
+                setCol(numbers,'R',0, [d0[2],d0[1],d0[0]]);
+                setRow(numbers,'D',0, [l2[2],l2[1],l2[0]]);
+                setCol(numbers,'L',2, [u2[2],u2[1],u2[0]]);
+                setRow(colors,'U',2, [r0c[2],r0c[1],r0c[0]]);
+                setCol(colors,'R',0, [d0c[2],d0c[1],d0c[0]]);
+                setRow(colors,'D',0, [l2c[2],l2c[1],l2c[0]]);
+                setCol(colors,'L',2, [u2c[2],u2c[1],u2c[0]]);
+                log('F ↺');
+            }
+            renderCube();
+        }
+
+        function rotateB(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.B = d==='cw'?rotateMatrixCW(numbers.B):rotateMatrixCCW(numbers.B);
+            colors.B = d==='cw'?rotateMatrixCW(colors.B):rotateMatrixCCW(colors.B);
+            let u0=getRow(numbers,'U',0), r2=getCol(numbers,'R',2), d2=getRow(numbers,'D',2), l0=getCol(numbers,'L',0);
+            let u0c=getRow(colors,'U',0), r2c=getCol(colors,'R',2), d2c=getRow(colors,'D',2), l0c=getCol(colors,'L',0);
+            if(d==='cw') {
+                setRow(numbers,'U',0, [r2[2],r2[1],r2[0]]);
+                setCol(numbers,'R',2, [d2[2],d2[1],d2[0]]);
+                setRow(numbers,'D',2, [l0[2],l0[1],l0[0]]);
+                setCol(numbers,'L',0, [u0[2],u0[1],u0[0]]);
+                setRow(colors,'U',0, [r2c[2],r2c[1],r2c[0]]);
+                setCol(colors,'R',2, [d2c[2],d2c[1],d2c[0]]);
+                setRow(colors,'D',2, [l0c[2],l0c[1],l0c[0]]);
+                setCol(colors,'L',0, [u0c[2],u0c[1],u0c[0]]);
+                log('B ↻');
+            } else {
+                setRow(numbers,'U',0, [l0[2],l0[1],l0[0]]);
+                setCol(numbers,'L',0, [d2[2],d2[1],d2[0]]);
+                setRow(numbers,'D',2, [r2[2],r2[1],r2[0]]);
+                setCol(numbers,'R',2, [u0[2],u0[1],u0[0]]);
+                setRow(colors,'U',0, [l0c[2],l0c[1],l0c[0]]);
+                setCol(colors,'L',0, [d2c[2],d2c[1],d2c[0]]);
+                setRow(colors,'D',2, [r2c[2],r2c[1],r2c[0]]);
+                setCol(colors,'R',2, [u0c[2],u0c[1],u0c[0]]);
+                log('B ↺');
+            }
+            renderCube();
+        }
+
+        function rotateR(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.R = d==='cw'?rotateMatrixCW(numbers.R):rotateMatrixCCW(numbers.R);
+            colors.R = d==='cw'?rotateMatrixCW(colors.R):rotateMatrixCCW(colors.R);
+            let u2=getCol(numbers,'U',2), f2=getCol(numbers,'F',2), d2=getCol(numbers,'D',2), b0=getCol(numbers,'B',0);
+            let u2c=getCol(colors,'U',2), f2c=getCol(colors,'F',2), d2c=getCol(colors,'D',2), b0c=getCol(colors,'B',0);
+            if(d==='cw') {
+                setCol(numbers,'U',2, f2);
+                setCol(numbers,'F',2, d2);
+                setCol(numbers,'D',2, [b0[2],b0[1],b0[0]]);
+                setCol(numbers,'B',0, [u2[2],u2[1],u2[0]]);
+                setCol(colors,'U',2, f2c);
+                setCol(colors,'F',2, d2c);
+                setCol(colors,'D',2, [b0c[2],b0c[1],b0c[0]]);
+                setCol(colors,'B',0, [u2c[2],u2c[1],u2c[0]]);
+                log('R ↻');
+            } else {
+                setCol(numbers,'U',2, [b0[2],b0[1],b0[0]]);
+                setCol(numbers,'B',0, [d2[2],d2[1],d2[0]]);
+                setCol(numbers,'D',2, f2);
+                setCol(numbers,'F',2, u2);
+                setCol(colors,'U',2, [b0c[2],b0c[1],b0c[0]]);
+                setCol(colors,'B',0, [d2c[2],d2c[1],d2c[0]]);
+                setCol(colors,'D',2, f2c);
+                setCol(colors,'F',2, u2c);
+                log('R ↺');
+            }
+            renderCube();
+        }
+
+        function rotateL(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            numbers.L = d==='cw'?rotateMatrixCW(numbers.L):rotateMatrixCCW(numbers.L);
+            colors.L = d==='cw'?rotateMatrixCW(colors.L):rotateMatrixCCW(colors.L);
+            let u0=getCol(numbers,'U',0), f0=getCol(numbers,'F',0), d0=getCol(numbers,'D',0), b2=getCol(numbers,'B',2);
+            let u0c=getCol(colors,'U',0), f0c=getCol(colors,'F',0), d0c=getCol(colors,'D',0), b2c=getCol(colors,'B',2);
+            if(d==='cw') {
+                setCol(numbers,'U',0, f0);
+                setCol(numbers,'F',0, d0);
+                setCol(numbers,'D',0, [b2[2],b2[1],b2[0]]);
+                setCol(numbers,'B',2, [u0[2],u0[1],u0[0]]);
+                setCol(colors,'U',0, f0c);
+                setCol(colors,'F',0, d0c);
+                setCol(colors,'D',0, [b2c[2],b2c[1],b2c[0]]);
+                setCol(colors,'B',2, [u0c[2],u0c[1],u0c[0]]);
+                log('L ↻');
+            } else {
+                setCol(numbers,'U',0, [b2[2],b2[1],b2[0]]);
+                setCol(numbers,'B',2, [d0[2],d0[1],d0[0]]);
+                setCol(numbers,'D',0, f0);
+                setCol(numbers,'F',0, u0);
+                setCol(colors,'U',0, [b2c[2],b2c[1],b2c[0]]);
+                setCol(colors,'B',2, [d0c[2],d0c[1],d0c[0]]);
+                setCol(colors,'D',0, f0c);
+                setCol(colors,'F',0, u0c);
+                log('L ↺');
+            }
+            renderCube();
+        }
+
+        function rotateM(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            let u1=getCol(numbers,'U',1), f1=getCol(numbers,'F',1), d1=getCol(numbers,'D',1), b1=getCol(numbers,'B',1);
+            let u1c=getCol(colors,'U',1), f1c=getCol(colors,'F',1), d1c=getCol(colors,'D',1), b1c=getCol(colors,'B',1);
+            if(d==='cw') {
+                setCol(numbers,'U',1, f1); setCol(numbers,'F',1, d1); setCol(numbers,'D',1, b1); setCol(numbers,'B',1, u1);
+                setCol(colors,'U',1, f1c); setCol(colors,'F',1, d1c); setCol(colors,'D',1, b1c); setCol(colors,'B',1, u1c);
+                log('M ↻');
+            } else {
+                setCol(numbers,'U',1, b1); setCol(numbers,'B',1, d1); setCol(numbers,'D',1, f1); setCol(numbers,'F',1, u1);
+                setCol(colors,'U',1, b1c); setCol(colors,'B',1, d1c); setCol(colors,'D',1, f1c); setCol(colors,'F',1, u1c);
+                log('M ↺');
+            }
+            renderCube();
+        }
+
+        function rotateE(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            let f1=getRow(numbers,'F',1), r1=getRow(numbers,'R',1), b1=getRow(numbers,'B',1), l1=getRow(numbers,'L',1);
+            let f1c=getRow(colors,'F',1), r1c=getRow(colors,'R',1), b1c=getRow(colors,'B',1), l1c=getRow(colors,'L',1);
+            if(d==='cw') {
+                setRow(numbers,'F',1, l1); setRow(numbers,'L',1, b1); setRow(numbers,'B',1, r1); setRow(numbers,'R',1, f1);
+                setRow(colors,'F',1, l1c); setRow(colors,'L',1, b1c); setRow(colors,'B',1, r1c); setRow(colors,'R',1, f1c);
+                log('E ↻');
+            } else {
+                setRow(numbers,'F',1, r1); setRow(numbers,'R',1, b1); setRow(numbers,'B',1, l1); setRow(numbers,'L',1, f1);
+                setRow(colors,'F',1, r1c); setRow(colors,'R',1, b1c); setRow(colors,'B',1, l1c); setRow(colors,'L',1, f1c);
+                log('E ↺');
+            }
+            renderCube();
+        }
+
+        function rotateS(d) {
+            if (currentPhase !== GamePhase.PLAYING) return;
+            let u1=getRow(numbers,'U',1), r1=getCol(numbers,'R',1), d1=getRow(numbers,'D',1), l1=getCol(numbers,'L',1);
+            let u1c=getRow(colors,'U',1), r1c=getCol(colors,'R',1), d1c=getRow(colors,'D',1), l1c=getCol(colors,'L',1);
+            if(d==='cw') {
+                setRow(numbers,'U',1, [l1[2],l1[1],l1[0]]);
+                setCol(numbers,'L',1, d1);
+                setRow(numbers,'D',1, [r1[2],r1[1],r1[0]]);
+                setCol(numbers,'R',1, u1);
+                setRow(colors,'U',1, [l1c[2],l1c[1],l1c[0]]);
+                setCol(colors,'L',1, d1c);
+                setRow(colors,'D',1, [r1c[2],r1c[1],r1c[0]]);
+                setCol(colors,'R',1, u1c);
+                log('S ↻');
+            } else {
+                setRow(numbers,'U',1, r1);
+                setCol(numbers,'R',1, [d1[2],d1[1],d1[0]]);
+                setRow(numbers,'D',1, l1);
+                setCol(numbers,'L',1, [u1[2],u1[1],u1[0]]);
+                setRow(colors,'U',1, r1c);
+                setCol(colors,'R',1, [d1c[2],d1c[1],d1c[0]]);
+                setRow(colors,'D',1, l1c);
+                setCol(colors,'L',1, [u1c[2],u1c[1],u1c[0]]);
+                log('S ↺');
+            }
+            renderCube();
+        }
+
+        // عرض الأوجه الخارجية مع إضافة نص Kamal في منتصف كل وجه
+        function renderCube() {
+            const container = document.getElementById('cube3D');
+            container.querySelectorAll('.face').forEach(el => el.remove());
+            
+            ['U','D','F','B','R','L'].forEach(face => {
+                let faceDiv = document.createElement('div');
+                faceDiv.className = 'face';
+                faceDiv.setAttribute('data-face', face);
+                
+                // إضافة نص Kamal في منتصف الوجه (سيظهر فقط عند الشفافية)
+                let kamalText = document.createElement('div');
+                kamalText.className = 'kamal-text';
+                kamalText.textContent = 'Kamal';
+                faceDiv.appendChild(kamalText);
+                
+                for (let i=0; i<3; i++) {
+                    for (let j=0; j<3; j++) {
+                        let cell = document.createElement('div');
+                        cell.className = 'cell';
+                        cell.textContent = numbers[face][i][j];
+                        cell.setAttribute('data-color', colors[face][i][j]);
+                        if (!colorsVisible) {
+                            cell.classList.add('transparent');
+                        }
+                        faceDiv.appendChild(cell);
+                    }
+                }
+                
+                // إذا كانت الألوان مخفية، نضيف كلاس للوجه لإظهار النص
+                if (!colorsVisible) {
+                    faceDiv.classList.add('transparent');
+                } else {
+                    faceDiv.classList.remove('transparent');
+                }
+                
+                container.appendChild(faceDiv);
+            });
+        }
+
+        // دوال التحكم
+        function cycleMagicSquare(face) {
+            if (currentPhase !== GamePhase.SETUP) { log('⚠️ لا يمكن تغيير الأنماط بعد التثبيت'); return; }
+            selectedPatterns[face] = (selectedPatterns[face] + 1) % 8;
+            numbers[face] = MAGIC_PATTERNS[selectedPatterns[face]].matrix.map(row => [...row]);
+            renderCube();
+            log(`🔁 الوجه ${face} → نمط ${selectedPatterns[face]}`);
+        }
+
+        function capturePatterns() {
+            if (currentPhase !== GamePhase.SETUP) { log('⚠️ الأنماط مثبتة بالفعل'); return; }
+            currentPhase = GamePhase.PLAYING;
+            document.querySelectorAll('.rotate-btn').forEach(btn => btn.disabled = false);
+            document.querySelectorAll('.magic-btn').forEach(btn => btn.disabled = true);
+            updatePhaseIndicator();
+            renderCube();
+            log('📸 تم التثبيت! يمكنك التدوير');
+        }
+
+        function resetCube() {
+            selectedPatterns = { U:0, D:0, F:0, B:0, R:0, L:0 };
+            updateNumbersFromPatterns();
+            colors = { U:[['U','U','U'],['U','U','U'],['U','U','U']], D:[['D','D','D'],['D','D','D'],['D','D','D']], F:[['F','F','F'],['F','F','F'],['F','F','F']], B:[['B','B','B'],['B','B','B'],['B','B','B']], R:[['R','R','R'],['R','R','R'],['R','R','R']], L:[['L','L','L'],['L','L','L'],['L','L','L']] };
+            currentPhase = GamePhase.SETUP;
+            colorsVisible = true;
+            document.querySelectorAll('.rotate-btn').forEach(btn => btn.disabled = true);
+            document.querySelectorAll('.magic-btn').forEach(btn => btn.disabled = false);
+            updatePhaseIndicator();
+            renderCube();
+            clearLog();
+            log('✨ إعادة تعيين');
+        }
+
+        function toggleColors() {
+            colorsVisible = !colorsVisible;
+            document.querySelectorAll('.cell').forEach(c => {
+                if (colorsVisible) {
+                    c.classList.remove('transparent');
+                } else {
+                    c.classList.add('transparent');
+                }
+            });
+            document.querySelectorAll('.face').forEach(face => {
+                if (!colorsVisible) {
+                    face.classList.add('transparent');
+                } else {
+                    face.classList.remove('transparent');
+                }
+            });
+            log(colorsVisible ? '👁️ إظهار الألوان' : '👁️ إخفاء الألوان');
+        }
+
+        function printState() {
+            clearLog();
+            log('=== حالة المكعب ===');
+            ['U','D','F','B','R','L'].forEach(face => {
+                log(`${face}: نمط ${selectedPatterns[face]}`);
+                for (let i=0; i<3; i++) log(`  ${numbers[face][i].join(' ')}`);
+            });
+        }
+
+        // ========== تحكم السحب ==========
+        const wrapper = document.getElementById('cubeWrapper');
+        const cube3D = document.getElementById('cube3D');
+        let rotX = -20, rotY = -30;
+        let isDragging = false;
+        let lastX, lastY;
+        let velocityX = 0, velocityY = 0;
+        let rafId = null;
+
+        function setTransform() { cube3D.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; }
+
+        function inertiaLoop() {
+            if (Math.abs(velocityX)<0.01 && Math.abs(velocityY)<0.01) { rafId=null; return; }
+            velocityX*=0.95; velocityY*=0.95;
+            rotY+=velocityX; rotX+=velocityY;
+            setTransform();
+            rafId = requestAnimationFrame(inertiaLoop);
+        }
+
+        function startInertia() {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(inertiaLoop);
+        }
+
+        function handleMove(clientX, clientY) {
+            if (!isDragging) return;
+            const deltaX = clientX - lastX;
+            const deltaY = clientY - lastY;
+            const sensitivity = 0.6;
+            rotY += deltaX * sensitivity;
+            rotX -= deltaY * sensitivity;
+            velocityX = deltaX * sensitivity * 0.5;
+            velocityY = -deltaY * sensitivity * 0.5;
+            lastX = clientX; lastY = clientY;
+            setTransform();
+        }
+
+        wrapper.addEventListener('mousedown', e => {
+            e.preventDefault();
+            isDragging = true;
+            lastX = e.clientX; lastY = e.clientY;
+            velocityX = 0; velocityY = 0;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        });
+        document.addEventListener('mousemove', e => { if (isDragging) { e.preventDefault(); handleMove(e.clientX, e.clientY); } });
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                if (Math.abs(velocityX)>0.1 || Math.abs(velocityY)>0.1) startInertia();
+            }
+        });
+        wrapper.addEventListener('touchstart', e => {
+            e.preventDefault();
+            isDragging = true;
+            lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+            velocityX = 0; velocityY = 0;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        });
+        document.addEventListener('touchmove', e => { if (isDragging) { e.preventDefault(); handleMove(e.touches[0].clientX, e.touches[0].clientY); } });
+        document.addEventListener('touchend', () => {
+            if (isDragging) {
+                isDragging = false;
+                if (Math.abs(velocityX)>0.1 || Math.abs(velocityY)>0.1) startInertia();
+            }
+        });
+
+        // ربط الأزرار
+        document.getElementById('patternU').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('U'); });
+        document.getElementById('patternD').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('D'); });
+        document.getElementById('patternF').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('F'); });
+        document.getElementById('patternB').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('B'); });
+        document.getElementById('patternR').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('R'); });
+        document.getElementById('patternL').addEventListener('click', e=>{ e.preventDefault(); cycleMagicSquare('L'); });
+
+        document.getElementById('Ucw').addEventListener('click', e=>{ e.preventDefault(); rotateU('cw'); });
+        document.getElementById('Uccw').addEventListener('click', e=>{ e.preventDefault(); rotateU('ccw'); });
+        document.getElementById('Dcw').addEventListener('click', e=>{ e.preventDefault(); rotateD('cw'); });
+        document.getElementById('Dccw').addEventListener('click', e=>{ e.preventDefault(); rotateD('ccw'); });
+        document.getElementById('Fcw').addEventListener('click', e=>{ e.preventDefault(); rotateF('cw'); });
+        document.getElementById('Fccw').addEventListener('click', e=>{ e.preventDefault(); rotateF('ccw'); });
+        document.getElementById('Bcw').addEventListener('click', e=>{ e.preventDefault(); rotateB('cw'); });
+        document.getElementById('Bccw').addEventListener('click', e=>{ e.preventDefault(); rotateB('ccw'); });
+        document.getElementById('Rcw').addEventListener('click', e=>{ e.preventDefault(); rotateR('cw'); });
+        document.getElementById('Rccw').addEventListener('click', e=>{ e.preventDefault(); rotateR('ccw'); });
+        document.getElementById('Lcw').addEventListener('click', e=>{ e.preventDefault(); rotateL('cw'); });
+        document.getElementById('Lccw').addEventListener('click', e=>{ e.preventDefault(); rotateL('ccw'); });
+        document.getElementById('Mcw').addEventListener('click', e=>{ e.preventDefault(); rotateM('cw'); });
+        document.getElementById('Mccw').addEventListener('click', e=>{ e.preventDefault(); rotateM('ccw'); });
+        document.getElementById('Ecw').addEventListener('click', e=>{ e.preventDefault(); rotateE('cw'); });
+        document.getElementById('Eccw').addEventListener('click', e=>{ e.preventDefault(); rotateE('ccw'); });
+        document.getElementById('Scw').addEventListener('click', e=>{ e.preventDefault(); rotateS('cw'); });
+        document.getElementById('Sccw').addEventListener('click', e=>{ e.preventDefault(); rotateS('ccw'); });
+
+        document.getElementById('resetBtn').addEventListener('click', e=>{ e.preventDefault(); resetCube(); });
+        document.getElementById('printStateBtn').addEventListener('click', e=>{ e.preventDefault(); printState(); });
+        document.getElementById('toggleColorsBtn').addEventListener('click', e=>{ e.preventDefault(); toggleColors(); });
+        document.getElementById('captureBtn').addEventListener('click', e=>{ e.preventDefault(); capturePatterns(); });
+
+        // بدء التشغيل
+        renderCube();
+        log('✅ المكعب السحري - تصميم أنيق');
+        log('1. اختر الأنماط للأوجه الستة');
+        log('2. اضغط 📸 للتثبيت');
+        log('3. در الطبقات ورتب الأرقام');
+        log('👁️ اضغط على زر العين لإخفاء الألوان وظهور Kamal');
+    </script>
+</body>
+</html>
